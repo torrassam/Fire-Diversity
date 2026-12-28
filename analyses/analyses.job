@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH -n 1
+#SBATCH -p batch
+#SBATCH --time 48:00:00
+#SBATCH --mem=1000M
+#SBATCH --job-name=biofire-analyses
+#SBATCH --mail-type=ALL
+#SBATCH --output=analyses.out
+
+# Define input/output directories (change only here!)
+FPATH_IN="/path/to/input/directory/"
+FPATH_OUT="/path/to/putput/directory/"
+
+. "/path/to/conda/miniforge3/etc/profile.d/conda.sh"
+conda activate env_biofire
+
+# comment the unused scripts
+python3 build_dataframes.py --in "$FPATH_IN" --out "$FPATH_OUT"
+python3 hypervolumes.py --in "$FPATH_IN" --out "$FPATH_OUT"
+python3 diff_tilman.py --in "$FPATH_IN" --out "$FPATH_OUT"
+python3 avg_traits.py --in "$FPATH_IN" --out "$FPATH_OUT"
