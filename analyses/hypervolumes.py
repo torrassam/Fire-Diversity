@@ -24,7 +24,7 @@ def main():
     logging.info("Input directory: %s", fpath_in)
     logging.info("Output directory: %s", fpath_out)
 
-    # fpath_dir = "/work/users/mtorrassa/biofire-idh/data_new/"
+    # fpath_dir = "/path/to/data/"
 
     cbio_file = os.path.join(fpath_out, 'coms-fire-bioindex.csv')
     df_cbio = pd.read_csv(cbio_file)
