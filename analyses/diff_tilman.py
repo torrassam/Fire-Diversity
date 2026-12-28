@@ -23,8 +23,8 @@ def main():
     logging.info("Input directory: %s", fpath_in)
     logging.info("Output directory: %s", fpath_out)
 
-    # fpath_in = "/home/gvissio/tilman/results_idh"
-    # fpath_out = "/work/users/mtorrassa/biofire-idh/data_new2/"
+    # fpath_in = "/path/to/input/directory"
+    # fpath_out = "/path/to/output/directory"
 
     NPs = [10, 50]
 
