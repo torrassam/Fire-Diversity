@@ -25,8 +25,8 @@ def main():
     # logging.info("Input directory: %s", fpath_in)
     # logging.info("Output directory: %s", fpath_out)
 
-    fpath_in = "/home/gvissio/tilman/results2" # "/home/gvissio/tilman/results_idh" for the exponential fit simulations
-    fpath_out = "/work/users/mtorrassa/biofire-idh/data_new/" # "/work/users/mtorrassa/biofire-idh/data_new2/" for the exponential fit simulations results
+    fpath_in = "/path/to/input/directory"
+    fpath_out = "/path/to/output/directory"
 
     hv_communities = True # save the dataframes to estimate the hypervolumes metrics or not
     NPs = [10, 50]
