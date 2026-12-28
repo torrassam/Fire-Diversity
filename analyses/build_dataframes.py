@@ -14,19 +14,19 @@ def main():
 
     logging.basicConfig(level=logging.INFO)
 
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--in", dest="fpath_in", required=True)
-    parser.add_argument("--out", dest="fpath_out", required=True)
-    args = parser.parse_args()
+    # parser = argparse.ArgumentParser()
+    # parser.add_argument("--in", dest="fpath_in", required=True)
+    # parser.add_argument("--out", dest="fpath_out", required=True)
+    # args = parser.parse_args()
     
-    fpath_in = args.fpath_in
-    fpath_out = args.fpath_out
+    # fpath_in = args.fpath_in
+    # fpath_out = args.fpath_out
 
-    logging.info("Input directory: %s", fpath_in)
-    logging.info("Output directory: %s", fpath_out)
+    # logging.info("Input directory: %s", fpath_in)
+    # logging.info("Output directory: %s", fpath_out)
 
-    # fpath_in = "/home/gvissio/tilman/results2" # "/home/gvissio/tilman/results_idh" for the exponential fit simulations
-    # fpath_out = "/work/users/mtorrassa/biofire-idh/data_new/" # "/work/users/mtorrassa/biofire-idh/data_new2/" for the exponential fit simulations results
+    fpath_in = "/home/gvissio/tilman/results2" # "/home/gvissio/tilman/results_idh" for the exponential fit simulations
+    fpath_out = "/work/users/mtorrassa/biofire-idh/data_new/" # "/work/users/mtorrassa/biofire-idh/data_new2/" for the exponential fit simulations results
 
     hv_communities = True # save the dataframes to estimate the hypervolumes metrics or not
     NPs = [10, 50]
@@ -107,13 +107,10 @@ def main():
 
                     list_c = [4*j+1 for j in range(0,NP)]
                     C = coeff[i][list_c]
-
                     list_m = [4*j+2 for j in range(0,NP)]
                     M = coeff[i][list_m]
-
                     list_r = [4*j+3 for j in range(0,NP)]
                     R = coeff[i][list_r]
-
                     list_l = [4*j+4 for j in range(0,NP)]
                     L = coeff[i][list_l]
 

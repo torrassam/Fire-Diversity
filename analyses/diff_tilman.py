@@ -207,7 +207,7 @@ def main():
 
     # Create the new dataframes
     df3 = df1.copy().drop(columns=['Unnamed: 0','frichness','fdivergence','srichness','isimpson','dynamic'])
-    df_diff = pd.DataFrame(columns=['eco-type', 'srichness', 'isimpson', 'frichness', 'fdivergence'])
+    df_diff = pd.DataFrame(columns=['eco-type', 'ncom', 'srichness', 'isimpson', 'frichness', 'fdivergence'])
 
     for indx, row in df1.iterrows():
 
@@ -216,11 +216,12 @@ def main():
         df_til = df2[(df2['eco-type']==row['eco-type']) & (df2['ncom']==row['ncom'])]
 
         df_diff.at[indx,'eco-type'] = row['eco-type']
+        df_diff.at[indx,'ncom'] = row['ncom']
         df_diff.at[indx,'srichness'] = row['srichness'] - df_til['srichness'].values[0]
         df_diff.at[indx,'isimpson'] = row['isimpson'] - df_til['isimpson'].values[0]
         df_diff.at[indx,'frichness'] = row['frichness'] - df_til['frichness'].values[0]
         df_diff.at[indx,'fdivergence'] = row['fdivergence'] - df_til['fdivergence'].values[0]
-
+        
         df3.at[indx,'eco-type'] = row['eco-type']
         df3.at[indx, 'srich_fire'] = row['srichness']
         df3.at[indx, 'isimp_fire'] = row['isimpson']
@@ -232,7 +233,7 @@ def main():
         df3.at[indx, 'frich_comp'] = df_til['frichness'].values[0]
         df3.at[indx, 'fdiv_comp'] = df_til['fdivergence'].values[0]
 
-    df_diff.to_csv(os.path.join(fpath_out, 'biodindex-difference.csv'))
+    df_diff.to_csv(os.path.join(fpath_out, 'biodindex-difference-new.csv'))
     df3.to_csv(os.path.join(fpath_out, 'comp-vs-fire-diversity.csv'))
 
     logging.info("Program completed successfully.\n\n")
