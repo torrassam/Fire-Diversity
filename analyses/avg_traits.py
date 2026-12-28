@@ -255,7 +255,7 @@ def main():
             df_totN = pd.concat([df_totN, df_tot])
 
     # create a dataset with community identification, fire return time and biodiversity indices
-    df_totN.to_csv(os.path.join(fpath_out, 'coms-avg-traits.csv'))
+    df_totN.to_csv(os.path.join(fpath_out, 'coms-avg-std-traits.csv'))
 
     logging.info("Program completed successfully.\n\n")
 
