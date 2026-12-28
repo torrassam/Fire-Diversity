@@ -8,21 +8,21 @@ import pandas as pd
 
 def main():
 
-    logging.basicConfig(level=logging.INFO)
+    # logging.basicConfig(level=logging.INFO)
 
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--in", dest="fpath_in", required=True)
-    parser.add_argument("--out", dest="fpath_out", required=True)
-    args = parser.parse_args()
+    # parser = argparse.ArgumentParser()
+    # parser.add_argument("--in", dest="fpath_in", required=True)
+    # parser.add_argument("--out", dest="fpath_out", required=True)
+    # args = parser.parse_args()
     
-    fpath_in = args.fpath_in
-    fpath_out = args.fpath_out
+    # fpath_in = args.fpath_in
+    # fpath_out = args.fpath_out
 
-    logging.info(f"Input directory: {fpath_in}")
-    logging.info(f"Output directory: {fpath_out}")
+    # logging.info(f"Input directory: {fpath_in}")
+    # logging.info(f"Output directory: {fpath_out}")
 
-    # fpath_in = "/home/gvissio/tilman/results_idh"
-    # fpath_out = "/work/users/mtorrassa/biofire-idh/data_new2/"
+    fpath_in = "/path/to/input/directory"
+    fpath_out = "/path/to/output/directory"
 
     NPs = [10, 50]
 
